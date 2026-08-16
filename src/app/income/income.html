@@ -1,1 +1,73 @@
-<p>income works!</p>
+<div class="row">
+  <div class="col-2"></div>
+  <div class="col-7">
+    <!-- //////////////////////////////////////////////////////////////////////////////////////////////////
+        /////////////////// INCOME TAB FORM CONTENT /////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////// -->
+    <form [formGroup]="checkoutForm" (ngSubmit)="onSubmitIncome(checkoutForm.value)" ngNativeValidate>
+      <div class="form-group">
+        <label for="pconcept">Primary Concept</label>
+        <input oninput="this.value = this.value.toUpperCase()" type="text" class="form-control" list="pconceptOptionsI" id="pconcept" placeholder="Primary Concept"
+          formControlName="pconcept" style="text-transform:uppercase" required>
+        <datalist id="pconceptOptionsI">
+          <option *ngFor="let options of dataOptionsPi">{{options.P_CONCEPT}}</option>
+        </datalist>
+      </div>
+
+      <div class="form-group">
+        <label for="sconcept">Secondary Concept</label>
+        <input oninput="this.value = this.value.toUpperCase()" type="text" class="form-control" list="sconceptOptionsI" id="sconcept" placeholder="Secondary Concept"
+          formControlName="sconcept" style="text-transform:uppercase" required>
+        <datalist id="sconceptOptionsI">
+          <option *ngFor="let options of dataOptionsSi">{{options.S_CONCEPT}}</option>
+        </datalist>
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Amount</label>
+        <input type="number" step="any" class="form-control" id="amount" placeholder="Amount" formControlName="amount" required>
+      </div>
+
+      <mat-form-field>
+        <input matInput [matDatepicker]="picker2" id="date" placeholder="Choose a date" formControlName="date" required>
+        <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+        <mat-datepicker #picker2></mat-datepicker>
+      </mat-form-field>
+
+      <br>
+
+      <div class="row">
+        <div class="col-2"></div>
+        <div class="col-4"><button class="btn btn-success" type="submit">Save</button></div>
+        <!-- <div class="col-4"><button class="btn btn-warning" (click)="checkoutForm.reset({})">Reset</button></div>-->
+        <div class="col-2"></div>
+      </div>
+    </form>
+
+    <br>
+    <br>
+
+    <table class="table">
+      <tr>
+        <th>Primary Concept</th>
+        <th>Secondary Concept</th>
+        <th>Income Amount</th>
+        <!-- <th>Currency</th> -->
+        <th>Income Date</th>
+      </tr>
+      <tr *ngFor="let lastI of dataLastI">
+        <td>{{lastI.P_CONCEPT}}</td>
+        <td>{{lastI.S_CONCEPT}}</td>
+        <td>{{lastI.I_AMOUNT | currency}} - {{lastI.CURRENCY_ID}}</td>
+        <td>{{lastI.I_DATE}}</td>
+      </tr>
+    </table>
+    <!-- //////////////////////////////////////////////////////////////////////////////////////////////////
+        /////////////////// INCOME TAB FORM CONTENT /////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////////////////////// -->
+  </div>
+  <div class="col-3"></div>
+</div>
+
+ 
+
