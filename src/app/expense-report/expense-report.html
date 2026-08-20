@@ -1,0 +1,14 @@
+<table class="table">
+  <tr>
+    <th>Expense Month</th>
+    <th>Credit Amount</th>
+    <th>Cash Amount</th>
+    <th>Total Amount</th>
+  </tr>
+  <tr *ngFor="let expRep of dataExpRep">
+    <td>{{expRep.E_MONTH}}</td>
+    <td>{{expRep.CREDIT_AMOUNT | currency}}</td>
+    <td>{{expRep.CASH_AMOUNT | currency}}</td>
+    <td>{{expRep.TOTAL_AMOUNT | currency}}</td>
+  </tr>
+</table>
